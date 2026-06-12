@@ -6,13 +6,13 @@ function Admin(){
     const [msg,setMsg] = useState([]);
 
     useEffect( () => {
-let url = "http://localhost:8000/gf";
+let url = "https://care-connect-kk45.onrender.com/gf";
 axios.get(url)
 .then(res => {
      setMsg(res.data);
 })
 .catch(err => {
- setMsg("issue" +err);
+ setMsg([]);
 
 });
 },[]);
@@ -31,7 +31,8 @@ axios.get(url)
       <th> AI Summary </th>
    </tr>
 {
- msg.map( (e) => (
+ Array.isArray(msg) &&
+ msg.map( (e,index) => (
  <>
  <tr> 
       <td> {e.name} </td>

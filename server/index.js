@@ -4,19 +4,17 @@ const mysql2 = require("mysql2");
 
 require("dotenv").config();
 
-const { GoogleGenerativeAI } = require("@google/generative-ai");
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const con = mysql2.createConnection({
+const con = mysql2.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
-  database : process.env.DB_NAME
+  database : process.env.DB_NAME,
+  waitForConnections: true,
+  connectionLimit: 10
 
 });
 
