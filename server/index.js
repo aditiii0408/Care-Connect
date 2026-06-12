@@ -18,12 +18,7 @@ const con = mysql2.createPool({
 
 });
 
-con.connect((err) => {
-    if(err)
-        console.log(err);
-    else
-        console.log("MySQL Connected");
-});
+console.log("MySQL Pool Ready");
 
 
 app.post("/save", async (req,res) => {
